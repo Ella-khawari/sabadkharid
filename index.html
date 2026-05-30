@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/Style.css">
+  <link rel="stylesheet" href="css/fontawesome.min.css">
+    <link rel="stylesheet" href="css/solid.min.css">
+  <title>Shopping list</title>
+</head>
+<body>
+<div id="container">
+    <h2><i class="fa-solid fa-shopping-cart"></i>سبد خرید</h2>
+    <div class="box" data-unit-price="1000000">
+        <img src="images/1.jpg" alt="">
+        <div class="product">
+            <h4>تی شرت آستین کوتاه مردانه بای نت</h4>
+            <div class="unit-price">قیمت واحد: 1,000,000 تومان</div>
+            <button class="increase">
+                <i class="fas fa-plus btn"></i>
+            </button>
+            <input type="button" value="1" class="count" readonly>
+            <button class="decrease">
+                <i class="fas fa-minus btn"></i>
+            </button>
+            <span class="price green ">1,000,000 </span>
+            <span class="green"> تومان</span>
+        </div>
+        <i class="fa-solid fa-trash trash"></i>
+    </div>
+    <div class="box" data-unit-price="20000000">
+        <img src="images/3.jpg" alt="">
+        <div class="product">
+            <h4>گوشی موبایل اپل مدل iPhone 13 ظرفیت 128GB دو سیم کارت</h4>
+            <div class="unit-price">قیمت واحد: 20,000,000 تومان</div>
+            <button class="increase">
+                <i class="fas fa-plus btn"></i>
+            </button>
+            <input type="button" value="1" class="count" readonly>
+            <button class="decrease">
+                <i class="fas fa-minus btn"></i>
+            </button>
+            <span class="price green">20,000,000 </span>
+            <span class="green"> تومان</span>
+        </div>
+        <i class="fa-solid fa-trash trash"></i>
+    </div>
+    <div class="box" data-unit-price="3520000">
+        <img src="images/2.png" alt="">
+        <div class="product">
+            <h4>کفش مخصوص دویدن مردانه ریباک مدل</h4>
+            <div class="unit-price">قیمت واحد: 2,520,000 تومان</div>
+            <button class="increase">
+                <i class="fas fa-plus btn"></i>
+            </button>
+            <input type="button" value="1" class="count" readonly>
+            <button class="decrease">
+                <i class="fas fa-minus btn"></i>
+            </button>
+            <span class="price green ">2,520,000 </span>
+            <span class="green"> تومان</span>
+        </div>
+        <i class="fa-solid fa-trash trash"></i>
+    </div>
+    <div id="total-box">
+        <i class="fa-solid fa-calculator"></i>
+        مجموع:
+        <span id="total-write">0</span>
+        تومان
+    </div>
+    <div id="empty-box">
+        <i class="fa-solid fa-exclamation-triangle"></i>سبد خرید شما خالی است
+    </div>
+    <script src="scripts/jquery-3.7.1.min.js"></script>
+    <script>
+        function updateBoxPrice() {
+            $('.box').each( function(){
+                const unitPrice = $(this).attr('data-unit-price');
+               /* console.log(unitPrice)*/
+                const val = $(this).find('.count').val();
+                totalBoxPrice = unitPrice * val;
+                $(this).find('.price').text(totalBoxPrice.toLocaleString());
+            })
+        }
+        function updateTotalPrice() {
+            let totalPrice = 0;
+            $('.box').each( function(){
+                const unitPrice = $(this).attr('data-unit-price');
+                /* console.log(unitPrice)*/
+                const val = $(this).find('.count').val();
+                totalBoxPrice = unitPrice * val;
+                $(this).find('.price').text(totalBoxPrice.toLocaleString());
+                totalPrice = totalPrice + totalBoxPrice;
+            })
+            $('#total-write').text(totalPrice.toLocaleString());
+        }
+        $('.box .trash').click( function(){
+            $(this).closest('.box').slideUp(500, function(){
+                $(this).remove();
+                updateTotalPrice();
+                checkCartEmpty()
+            })
+        })
+        $('.increase').click( function (){
+            const count=$(this).next();
+            let value=count.val();
+            value ++;
+            count.val(value);
+            updateBoxPrice()
+            updateTotalPrice()
+        })
+        $('.decrease').click( function (){
+            const count=$(this).prev();
+            let value=count.val();
+            if (value>1){
+                value --;
+                count.val(value);
+            }
+            updateBoxPrice()
+            updateTotalPrice()
+        })
+        function checkCartEmpty() {
+            if ($('.box').length === 0){
+                $('#total-box').hide();
+                $('#empty-box').fadeIn();
+            }
+        }
+        updateTotalPrice()
+    </script>
+</div>
+</body>
+</html>
